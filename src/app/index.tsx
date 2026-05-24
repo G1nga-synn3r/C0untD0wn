@@ -1,98 +1,191 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import { FluidButton } from '@/components/FluidButton';
+import { OrganicColors, BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { useOrganicTheme } from '@/hooks/use-organic-theme';
 
 export default function HomeScreen() {
+  const { colors, isDark } = useOrganicTheme();
+  const [lastAction, setLastAction] = useState<string>('');
+
+  const background = isDark ? OrganicColors.dark.background : OrganicColors.light.background;
+
+  const handleCreateTimer = () => {
+    setLastAction('Create New Timer pressed — timer engine coming next');
+  };
+
+  const handleUnlockPremium = () => {
+    setLastAction('Unlock Premium — will show rewarded ad or IAP');
+  };
+
   return (
-    <ThemedView style={styles.container}>
+    <View style={[styles.container, { backgroundColor: background }]}>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+        <View style={styles.hero}>
+          <View style={styles.brandMark}>
+            <View style={[styles.dot, { backgroundColor: colors.primary }]} />
+            <View style={[styles.dot, { backgroundColor: colors.secondary }]} />
+          </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+          <View style={styles.titleContainer}>
+            <Text style={[styles.title, { color: colors.text }]}>
+              C0untD0wn
+            </Text>
+            <View style={styles.accentBar}>
+              <View style={[styles.accentSegment, { backgroundColor: colors.primary }]} />
+              <View style={[styles.accentSegment, { backgroundColor: colors.secondary }]} />
+            </View>
+          </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
+          <View style={styles.taglineContainer}>
+            <Text style={[styles.tagline, { color: colors.textSecondary }]}>
+              Beautiful timers. Zero pressure.
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.actions}>
+          <FluidButton
+            title="Create New Timer"
+            onPress={handleCreateTimer}
+            variant="primary"
+            style={styles.primaryButton}
           />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
 
-        {Platform.OS === 'web' && <WebBadge />}
+          <FluidButton
+            title="Unlock Premium Styles"
+            onPress={handleUnlockPremium}
+            variant="secondary"
+            style={styles.secondaryButton}
+          />
+
+          <View style={styles.hint}>
+            <View style={[styles.hintDot, { backgroundColor: colors.secondary }]} />
+            <Text style={[styles.hintText, { color: colors.textSecondary }]}>
+              Watch a rewarded ad or purchase to unlock custom backgrounds &amp; fonts
+            </Text>
+          </View>
+
+          {lastAction ? (
+            <View style={styles.actionLog}>
+              <Text style={[styles.actionLogText, { color: colors.textSecondary }]}>
+                {lastAction}
+              </Text>
+            </View>
+          ) : null}
+        </View>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
   },
   safeArea: {
     flex: 1,
     paddingHorizontal: Spacing.four,
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
+    paddingBottom: BottomTabInset + Spacing.four,
     maxWidth: MaxContentWidth,
+    alignSelf: 'center',
+    width: '100%',
   },
-  heroSection: {
+  hero: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    gap: Spacing.five,
+    paddingTop: Spacing.six,
+  },
+  brandMark: {
+    flexDirection: 'row',
+    gap: Spacing.two,
+    marginBottom: Spacing.one,
+  },
+  dot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+  },
+  titleContainer: {
+    alignItems: 'center',
+    gap: Spacing.two,
   },
   title: {
+    fontSize: 52,
+    fontWeight: '700',
+    letterSpacing: -1.5,
     textAlign: 'center',
   },
-  code: {
-    textTransform: 'uppercase',
+  accentBar: {
+    flexDirection: 'row',
+    gap: 6,
+    marginTop: 4,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  accentSegment: {
+    height: 5,
+    width: 38,
+    borderRadius: 3,
+  },
+  taglineContainer: {
+    alignItems: 'center',
+    marginTop: Spacing.two,
+  },
+  tagline: {
+    fontSize: 15,
+    fontWeight: '500',
+    letterSpacing: 0.3,
+    opacity: 0.85,
+    textAlign: 'center',
+  },
+  actions: {
+    width: '100%',
+    gap: Spacing.four,
+    alignItems: 'center',
+    paddingBottom: Spacing.four,
+  },
+  primaryButton: {
+    width: '100%',
+    maxWidth: 320,
+  },
+  secondaryButton: {
+    width: '100%',
+    maxWidth: 320,
+  },
+  hint: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: Spacing.two,
+    marginTop: Spacing.two,
+    paddingHorizontal: Spacing.two,
+    maxWidth: 300,
+  },
+  hintDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    marginTop: 6,
+    flexShrink: 0,
+  },
+  hintText: {
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '500',
+    flex: 1,
+  },
+  actionLog: {
+    marginTop: Spacing.three,
+    paddingHorizontal: Spacing.four,
+    alignItems: 'center',
+  },
+  actionLogText: {
+    fontSize: 12,
+    fontWeight: '500',
+    textAlign: 'center',
+    opacity: 0.7,
   },
 });

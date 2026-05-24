@@ -24,6 +24,30 @@ export const Colors = {
   },
 } as const;
 
+/** Organic fluid design system colors */
+export const OrganicColors = {
+  light: {
+    primary: '#7EC8E6',      // baby blue
+    secondary: '#F4A261',    // soft orange
+    background: '#F7FBFE',   // soft white-blue tint
+    surface: '#FFFFFF',
+    text: '#1F2D3D',
+    textSecondary: '#5C6B7A',
+    buttonText: '#FFFFFF',
+    waveStroke: '#5BA8C9',
+  },
+  dark: {
+    primary: '#00D4FF',      // neon blue
+    secondary: '#FF6B35',    // neon orange
+    background: '#000000',
+    surface: '#0A0F14',
+    text: '#FFFFFF',
+    textSecondary: '#9AA8B8',
+    buttonText: '#000000',
+    waveStroke: '#00AACC',
+  },
+} as const;
+
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 export const Fonts = Platform.select({
