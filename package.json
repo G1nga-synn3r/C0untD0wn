@@ -47,16 +47,5 @@
     "web": "expo start --web",
     "lint": "expo lint"
   },
-  "eslintConfig": {
-    "extends": "expo",
-    "overrides": [
-      {
-        "files": ["src/components/FluidButton.tsx"],
-        "rules": {
-          "react-hooks/immutability": "off"
-        }
-      }
-    ]
-  },
   "private": true
 }

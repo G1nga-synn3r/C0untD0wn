@@ -36,12 +36,13 @@
           }
         }
       ],
+      "@react-native-firebase/app",
       "@react-native-firebase/auth",
       [
         "react-native-google-mobile-ads",
         {
-          "androidAppId": "YOUR_ANDROID_APP_ID_FROM_ADMOB",
-          "iosAppId": "YOUR_IOS_APP_ID_FROM_ADMOB"
+          "androidAppId": "ca-app-pub-3848508954684127~5976036970",
+          "iosAppId": "ca-app-pub-3848508954684127~1416633416"
         }
       ],
       [
